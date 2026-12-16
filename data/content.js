@@ -85,6 +85,12 @@ const SITE = {
               emoji: "\u{1F3C5}",
               blurb: "Six games with the rules, setup, supply lists and scoring all written down — Mini Olympics, Jingle Bell Challenge, the Great Christmas Challenge, Family Feud, Mystery Stocking and Password.",
               href: "pages/2026/christmas-games-hub.html"
+            },
+            {
+              title: "The Great Christmas Challenge",
+              emoji: "\u{1F575}\u{FE0F}",
+              blurb: "Christmas Eve's secret-mission game. Every agent gets four missions nobody else can see — find your codename and open your own dossier.",
+              href: "pages/2026/christmas-challenge.html"
             }
           ]
         },
