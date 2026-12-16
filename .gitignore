@@ -9,3 +9,7 @@ desktop.ini
 # Kept local only — publishes our travel dates
 pages/2026/expedition-yucatan.html
 assets/img/expedition-yucatan/
+
+# Python leaves these behind when a tool gets imported
+__pycache__/
+*.pyc
