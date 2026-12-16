@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Jingle Boss · Classified Dossier</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10392e;color:#302820;font:17px Georgia,serif}
+main{max-width:760px;margin:16px auto;background:#fff8e8;border:5px solid #92272d;outline:2px solid #c5a052;padding:18px}
+header{text-align:center;border-bottom:3px double #b99a50;padding:12px 0 20px}
+h1{color:#92272d;font-size:clamp(24px,5.5vw,36px);margin:8px 0}
+h2,h3{color:#174d39}
+small,.muted{color:#6d6252}
+button,input{font:inherit;min-height:46px;border:1px solid #b99a50;border-radius:8px;padding:10px;background:#fff;color:#302820}
+button{cursor:pointer;font-weight:bold}
+button.primary{background:#174d39;color:#fff}
+button.red{background:#92272d;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #b99a50}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row>*{flex:1;min-width:120px}
+.card{background:#fffdf6;border:1px solid #c9b17c;border-radius:10px;padding:14px;margin:12px 0}
+.badge{font:bold 12px Arial;letter-spacing:1px;color:#92272d;text-transform:uppercase}
+.stamp{display:inline-block;border:2px solid #92272d;color:#92272d;padding:5px 12px;font:bold 13px Arial;letter-spacing:2px;transform:rotate(-3deg)}
+p{line-height:1.45}
+details{margin:15px 0}
+summary{cursor:pointer;font-weight:bold;color:#174d39;padding:8px 0}
+footer{text-align:center;border-top:3px double #b99a50;margin-top:20px;padding:12px;font-size:13px}
+#pin{letter-spacing:.6em;text-align:center;font-size:28px;min-height:56px}
+#err{color:#92272d;font-weight:bold;min-height:24px}
+.done{opacity:.62}
+.score{background:#174d39;color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:bold}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="stamp">TOP SECRET</span>
+  <h1>Agent Jingle Boss</h1>
+  <strong>NORTH POLE INTELLIGENCE AGENCY</strong>
+  <p class="muted">Operation: The Great Christmas Challenge<br>Christmas Eve &bull; 2026</p>
+</header>
+
+<noscript><p><strong>JavaScript is required.</strong> Open this file in a browser rather than a preview pane.</p></noscript>
+
+<section id="lock">
+  <h2>Identity check</h2>
+  <p>This dossier belongs to <strong>Agent Jingle Boss</strong>. Enter your
+     four-digit code to unlock it. Nobody else can read these missions without it.</p>
+  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+         autocomplete="off" aria-label="Four digit passcode" placeholder="••••">
+  <div class="row"><button id="unlock" class="primary">Unlock dossier</button></div>
+  <div id="err" role="status"></div>
+  <p class="muted"><small>Decryption takes a second or two. That delay is deliberate.</small></p>
+</section>
+
+<section id="private" hidden>
+  <div id="meta"></div>
+  <div id="missions"></div>
+  <div id="accusations"></div>
+  <div class="score" id="score"></div>
+  <div class="row">
+    <button id="conceal" class="primary">🔒 Conceal dossier</button>
+    <button id="declassify" class="red">Declassify at debrief</button>
+  </div>
+</section>
+
+<details>
+  <summary>Agency rules</summary>
+  <p>You hold 2 easy missions (1 point each), 1 medium (2 points) and 1 challenging
+     (3 points). You have <strong>one exchange</strong>, usable on your medium or
+     challenging mission only. No mission in this operation is held by two agents.</p>
+  <p>You have 3 accusations. State the specific objective before it is completed.
+     A correct accusation compromises that mission and earns you 1 point; an
+     incorrect one still spends the token. Completed missions cannot be invalidated
+     afterwards. No knowing assistance. Maximum score: 10.</p>
+  <p>Record outcomes here as they happen. Conceal the dossier before you hand your
+     phone to anyone.</p>
+</details>
+
+<footer>CHRISTMAS CHEER 2026 &bull; NORTH POLE INTELLIGENCE AGENCY</footer>
+</main>
+
+<script>
+/* ---------- SHA-256, HMAC, PBKDF2: no Web Crypto, so this works from a
+   file:// attachment as reliably as it does from a web server. ---------- */
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+function sha256(bytes){
+  var l=bytes.length, bitLen=l*8;
+  var padded=new Uint8Array((((l+9)+63)>>6)<<6);
+  padded.set(bytes); padded[l]=0x80;
+  var dv=new DataView(padded.buffer);
+  dv.setUint32(padded.length-4, bitLen>>>0, false);
+  dv.setUint32(padded.length-8, Math.floor(bitLen/4294967296), false);
+
+  var h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w=new Int32Array(64);
+  for(var off=0; off<padded.length; off+=64){
+    for(var i=0;i<16;i++) w[i]=dv.getUint32(off+i*4,false);
+    for(i=16;i<64;i++){
+      var s0=((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);
+      var s1=((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=h[0],b=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7];
+    for(i=0;i<64;i++){
+      var S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
+      var ch=(e&f)^(~e&g);
+      var t1=(hh+S1+ch+K[i]+w[i])|0;
+      var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
+      var maj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+maj)|0;
+      hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    h[0]=(h[0]+a)|0;h[1]=(h[1]+b)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+d)|0;
+    h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0;
+  }
+  var out=new Uint8Array(32), odv=new DataView(out.buffer);
+  for(i=0;i<8;i++) odv.setUint32(i*4,h[i]>>>0,false);
+  return out;
+}
+
+function concat(a,b){var r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r}
+
+function hmacKeys(key){
+  if(key.length>64) key=sha256(key);
+  var ip=new Uint8Array(64), op=new Uint8Array(64);
+  for(var i=0;i<64;i++){var k=i<key.length?key[i]:0; ip[i]=k^0x36; op[i]=k^0x5c}
+  return {ip:ip, op:op};
+}
+function hmacWith(pads,msg){ return sha256(concat(pads.op, sha256(concat(pads.ip,msg)))) }
+function hmac(key,msg){ return hmacWith(hmacKeys(key),msg) }
+
+function pbkdf2(pw, salt, iterations, dkLen){
+  var pads=hmacKeys(pw), out=new Uint8Array(dkLen), pos=0, block=1;
+  while(pos<dkLen){
+    var idx=new Uint8Array(4);
+    idx[0]=(block>>>24)&255; idx[1]=(block>>>16)&255; idx[2]=(block>>>8)&255; idx[3]=block&255;
+    var u=hmacWith(pads, concat(salt, idx));
+    var acc=u.slice(0);
+    for(var i=1;i<iterations;i++){
+      u=hmacWith(pads,u);
+      for(var j=0;j<32;j++) acc[j]^=u[j];
+    }
+    var take=Math.min(32, dkLen-pos);
+    out.set(acc.subarray(0,take), pos);
+    pos+=take; block++;
+  }
+  return out;
+}
+
+function keystream(streamKey, length){
+  var pads=hmacKeys(streamKey), out=new Uint8Array(length), pos=0, counter=0;
+  while(pos<length){
+    var idx=new Uint8Array(4);
+    idx[0]=(counter>>>24)&255; idx[1]=(counter>>>16)&255; idx[2]=(counter>>>8)&255; idx[3]=counter&255;
+    var blk=hmacWith(pads, idx);
+    var take=Math.min(32, length-pos);
+    out.set(blk.subarray(0,take), pos);
+    pos+=take; counter++;
+  }
+  return out;
+}
+
+function b64(s){var bin=atob(s), a=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return a}
+function utf8(bytes){return decodeURIComponent(Array.prototype.map.call(bytes,function(c){
+  return '%'+('00'+c.toString(16)).slice(-2)}).join(''))}
+function enc8(str){
+  var esc=unescape(encodeURIComponent(str)), a=new Uint8Array(esc.length);
+  for(var i=0;i<esc.length;i++)a[i]=esc.charCodeAt(i); return a;
+}
+function sameBytes(a,b){ if(a.length!==b.length)return false; var d=0;
+  for(var i=0;i<a.length;i++) d|=a[i]^b[i]; return d===0 }
+
+/* Returns the decrypted payload, or null if the passcode is wrong. */
+function openDossier(passcode, blob){
+  var salt=b64(blob.salt), ct=b64(blob.ct), tag=b64(blob.tag);
+  var dk=pbkdf2(enc8(passcode), salt, blob.iter, 64);
+  var streamKey=dk.subarray(0,32), macKey=dk.subarray(32,64);
+  if(!sameBytes(hmac(macKey, concat(salt,ct)), tag)) return null;
+  var ks=keystream(streamKey, ct.length), pt=new Uint8Array(ct.length);
+  for(var i=0;i<ct.length;i++) pt[i]=ct[i]^ks[i];
+  return JSON.parse(utf8(pt));
+}
+
+/* ------------------------------- the game ------------------------------- */
+var BLOB={"salt": "pmXz/K6gHYYObjwP0m5c8g==", "ct": "Ntx0QbFlqW5YHZNALhXDNjTq/ugr2zp4L3qqNLem8SNEQOMS3fcDRFroYqXKyz6aTjkSa5iQDDLv2yywTpudGzFsiyROVpwPnSHebwkXP65A4Vare2fxH7GAUlbnmgJnkctb2O2geF3dkvjUxscADblDhoWzoDWo1PYOwRzt+EXEVTU1qL6JWAsjoP3+8NVjsrzSOD9Nk97+vlPHI6aK1Gd8YpJsN/kW10JMCXWFN1YatP2+K+qynnqS3nE3w/75yRM6DdyzIzLZa2LiQDMqrV42nEo6KKKESszDLV3WtlCtk4Q82JXFwnnbZ/NLkDOLQ6V8Ex/BR3CXmRCBuOB+UtSYC3Okn5G+gkS1uEWJd2D1ulw9bsZ3e0xvXe9VWuPnqro/3kSQa9SRaqqOn1l6qZYt8t0R+zP4uY3uSePRcxMmzFdBpr+i6SeEjfvuEj0ApFm1rgJW2/BA1FbLCiVJuC3jc3TbGfb4r3oGM7jhzH2Ih11spdL+XDUOrmY9XooC4pfu7Z8hT30JxVvohkrmDWPP9NuEtYsslVUfTiOSBw5RM+j7K7CRyGAkU264ymSiPtPqSdL8hDOL0GvWQXItwVCxVY7eHnTd+yP0L+sLmBa7xoWFvU+ZMnbJ2R/yHwqYzi6TEyTramKcrrZj47zO", "tag": "kl8+AXlvG0WA4jZ7qmhIJjb8VjiCVpxYccZQiEklQ1c=", "iter": 30000}, STORE="npia2026-jingle-boss";
+var POINTS={E:1,M:2,H:3}, LEVELS={E:"Easy",M:"Medium",H:"Challenging"};
+var $=function(id){return document.getElementById(id)};
+var data=null;  // decrypted; held in memory only
+
+function fresh(){return {status:["Pending","Pending","Pending","Pending"],exchanged:null,acc:[]}}
+var state=fresh();
+try{var s=localStorage.getItem(STORE); if(s) state=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+
+function missionAt(i){
+  if(state.exchanged===i){ return data.reserve[data.missions[i].d] }
+  return data.missions[i];
+}
+function score(){
+  var t=0;
+  for(var i=0;i<4;i++) if(state.status[i]==="Completed") t+=POINTS[missionAt(i).d];
+  for(var j=0;j<state.acc.length;j++) if(state.acc[j]) t++;
+  return t;
+}
+
+function render(revealAll){
+  var canExchange = state.exchanged===null;
+  $("meta").innerHTML='<p class="muted">'+
+    (canExchange?"One exchange available (medium or challenging)":"Exchange used")+
+    " &bull; "+(3-state.acc.length)+" of 3 accusations remaining</p>";
+
+  var html="";
+  for(var i=0;i<4;i++){
+    var m=missionAt(i), st=state.status[i], pending=(st==="Pending");
+    var swappable = canExchange && pending && (m.d==="M"||m.d==="H");
+    html+='<article class="card'+(pending?'':' done')+'">'+
+      '<span class="badge">Mission '+(i+1)+' &middot; '+LEVELS[m.d]+' &middot; '+POINTS[m.d]+' pt</span>'+
+      '<p>'+m.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</p>'+
+      '<strong>Status: '+st+'</strong>'+
+      (revealAll?'':'<div class="row">'+
+        '<button data-i="'+i+'" data-s="Completed"'+(pending?'':' disabled')+'>✓ Complete</button>'+
+        '<button data-i="'+i+'" data-s="Compromised"'+(pending?'':' disabled')+'>✕ Caught</button>'+
+      '</div>'+
+      (swappable?'<button data-x="'+i+'">Exchange this mission</button>':''))+
+      '</article>';
+  }
+  $("missions").innerHTML=html;
+
+  $("accusations").innerHTML = revealAll ? "" :
+    '<div class="card"><h3>Accusation log</h3>'+
+    '<p class="muted">Record an agreed result only.</p><div class="row">'+
+    '<button id="ok"'+(state.acc.length>=3?' disabled':'')+'>Correct (+1)</button>'+
+    '<button id="no"'+(state.acc.length>=3?' disabled':'')+'>Incorrect (0)</button></div>'+
+    '<p>'+(state.acc.map(function(x,i){return "#"+(i+1)+": "+(x?"Correct":"Incorrect")}).join(" &middot; ")||"None yet")+'</p></div>';
+
+  $("score").textContent=(revealAll?"FINAL SCORE: ":"Current score: ")+score()+" / 10";
+
+  Array.prototype.forEach.call($("missions").querySelectorAll("[data-i]"),function(b){
+    b.onclick=function(){
+      if(confirm("Record this mission as "+b.dataset.s.toLowerCase()+"?")){
+        state.status[+b.dataset.i]=b.dataset.s; save(); render(false);
+      }};
+  });
+  Array.prototype.forEach.call($("missions").querySelectorAll("[data-x]"),function(b){
+    b.onclick=function(){
+      if(confirm("Use your one exchange on this mission? You cannot go back.")){
+        state.exchanged=+b.dataset.x; save(); render(false);
+      }};
+  });
+  if(!revealAll){
+    [["ok",true],["no",false]].forEach(function(p){
+      $(p[0]).onclick=function(){
+        if(confirm("Spend one accusation token?")){ state.acc.push(p[1]); save(); render(false) }};
+    });
+  }
+}
+
+$("unlock").onclick=function(){
+  var pin=$("pin").value.trim();
+  if(!/^\d{4}$/.test(pin)){ $("err").textContent="Four digits, please."; return }
+  $("err").textContent="Decrypting…";
+  $("unlock").disabled=true;
+  setTimeout(function(){
+    var result=openDossier(pin, BLOB);
+    $("unlock").disabled=false;
+    if(!result){ $("err").textContent="That code does not open this dossier."; $("pin").value=""; return }
+    data=result; $("err").textContent=""; $("pin").value="";
+    $("lock").hidden=true; $("private").hidden=false;
+    render(false);
+  },40);
+};
+$("pin").addEventListener("keydown",function(e){ if(e.key==="Enter") $("unlock").click() });
+
+$("conceal").onclick=function(){
+  data=null;
+  $("missions").innerHTML=""; $("accusations").innerHTML=""; $("meta").innerHTML=""; $("score").textContent="";
+  $("private").hidden=true; $("lock").hidden=false;
+};
+$("declassify").onclick=function(){
+  if(confirm("Reveal your missions for the debrief? Pending missions score zero.")) render(true);
+};
+</script>
+</body>
+</html>
