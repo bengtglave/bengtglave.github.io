@@ -10,7 +10,8 @@ Live at **https://bengtglave.github.io/**
 
 ```
 index.html            The front door. Lists the years. Don't edit.
-year.html             Renders any year's page. Don't edit.
+year.html             Lists the events in one year. Don't edit.
+event.html            Lists the pages in one event. Don't edit.
 data/content.js       >>> THIS IS THE ONE YOU EDIT. <<<
 assets/site.css       Shared look of the hub pages.
 assets/site.js        Builds the hub pages from content.js.
@@ -21,6 +22,14 @@ tools/import-page.py  Brings a new HTML file into the site.
 
 The whole site is generated from `data/content.js`. There is no build step and
 nothing to install — edit that file, and the pages update.
+
+It goes **Year → Event → Page**. The front door lists years, a year lists its
+events, and an event lists its pages. That keeps every list short enough to scan
+instead of one long scroll.
+
+An event's web address comes from its name — "Christmas Cheer Carnival" becomes
+`event.html?y=2026&e=christmas-cheer-carnival`. Nothing to maintain, but if you
+rename an event, a bookmark straight to it stops working.
 
 ---
 
@@ -33,10 +42,10 @@ Say there's a new file called `Cookie_Bake_Off.html` for 2027.
 Open a terminal in this folder and run:
 
 ```
-py tools/import-page.py "C:\path\to\Cookie_Bake_Off.html" 2027 cookie-bake-off "Cookie Bake-Off"
+py tools/import-page.py "C:\path\to\Cookie_Bake_Off.html" 2027 cookie-bake-off "Cookie Bake-Off" "Christmas Cheer Carnival"
 ```
 
-The four things you pass it:
+The things you pass it:
 
 | | |
 |---|---|
@@ -44,6 +53,7 @@ The four things you pass it:
 | `2027` | which year it belongs to |
 | `cookie-bake-off` | a short lowercase name, dashes instead of spaces |
 | `"Cookie Bake-Off"` | what shows in the back-to-hub bar at the top of the page |
+| `"Christmas Cheer Carnival"` | the event it belongs to. Optional, but it puts the event in the bar too. Spell it exactly as the event's `name` in `data/content.js`. |
 
 This pulls any embedded photos out into `assets/img/cookie-bake-off/`, adds the
 navigation bar, and saves the result to `pages/2027/cookie-bake-off.html`.

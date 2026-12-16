@@ -168,7 +168,7 @@ body {
   color: var(--paper);
 }
 
-.event-head .when {
+.when {
   font-size: .76rem;
   font-weight: 700;
   letter-spacing: .12em;
@@ -250,6 +250,90 @@ body {
   text-transform: uppercase;
   color: var(--accent, #a8181d);
 }
+
+/* ------------------------------------------------- year page: event tiles */
+/* The year page lists events, not pages. Each tile opens that event's menu. */
+
+.events {
+  display: grid;
+  gap: clamp(14px, 2.6vw, 20px);
+  margin-top: clamp(26px, 5vw, 40px);
+}
+
+.event-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: clamp(16px, 3.4vw, 26px);
+  padding: clamp(20px, 4vw, 28px) clamp(20px, 4vw, 30px);
+  background: rgba(253, 246, 231, .045);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--accent, var(--gold));
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+  background: rgba(253, 246, 231, .085);
+  border-color: var(--accent, var(--gold));
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.event-card .emblem {
+  font-size: clamp(2rem, 7vw, 2.9rem);
+  line-height: 1;
+}
+
+.event-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+  margin: 0 0 .45rem;
+  color: var(--paper);
+}
+
+.event-card .blurb {
+  margin: .55rem 0 0;
+  font-size: 1rem;
+  color: var(--paper);
+  opacity: .9;
+}
+
+.event-card .go {
+  display: inline-block;
+  margin-top: .7rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent, var(--gold));
+}
+
+/* ------------------------------------------------------- event page: head */
+
+.masthead h1.event-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 7.5vw, 3.5rem);
+  line-height: 1.05;
+  margin: 0;
+  color: var(--paper);
+}
+
+.event-when { margin: .9rem 0 0; }
 
 /* ---------------------------------------------------------------- footer */
 

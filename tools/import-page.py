@@ -9,10 +9,15 @@ Does two things:
 2. Injects the site's back-to-hub bar at the top of <body>.
 
 Usage:
-    py tools/import-page.py <source.html> <year> <slug> "<breadcrumb>"
+    py tools/import-page.py <source.html> <year> <slug> "<page title>" ["<event>"]
 
 Example:
-    py tools/import-page.py "../Drink Menu.html" 2026 drink-menu "Christmas Cheer Carnival 2026"
+    py tools/import-page.py "../Drink Menu.html" 2026 drink-menu \
+        "Merry Sips & Spirits" "Christmas Cheer Carnival"
+
+The event is optional, but give it when the page belongs to one: it adds the
+event to the page's back-bar, so the bar matches the site's Year > Event > Page
+layout. Spell it exactly as the event's "name" in data/content.js.
 
 Writes to pages/<year>/<slug>.html and assets/img/<slug>/.
 Run it from the root of this repo. The source file is never modified.
@@ -59,7 +64,7 @@ BAR_TEMPLATE = """
   <span class="sep">/</span>
   <a href="{root}year.html?y={year}">{year}</a>
   <span class="sep">/</span>
-  <span class="here">{crumb}</span>
+{event_crumb}  <span class="here">{crumb}</span>
 </div>
 """
 
@@ -103,11 +108,24 @@ def inject_noindex(html):
     return NOINDEX + html
 
 
-def inject_bar(html, root_prefix, year, crumb):
+def event_slug(name):
+    """Matches slugify() in assets/site.js -- the event's name is its address."""
+    return re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", name.lower()))
+
+
+def inject_bar(html, root_prefix, year, crumb, event=None):
     if BAR_MARKER in html:
         return html  # already imported once; do not stack bars
 
-    bar = BAR_TEMPLATE.format(root=root_prefix, year=year, crumb=crumb)
+    event_crumb = ""
+    if event:
+        event_crumb = (
+            '  <a href="{root}event.html?y={year}&amp;e={slug}">{name}</a>\n'
+            '  <span class="sep">/</span>\n'
+        ).format(root=root_prefix, year=year, slug=event_slug(event), name=event)
+
+    bar = BAR_TEMPLATE.format(root=root_prefix, year=year, crumb=crumb,
+                              event_crumb=event_crumb)
     match = re.search(r"<body[^>]*>", html, re.IGNORECASE)
     if match:
         return html[: match.end()] + bar + html[match.end():]
@@ -115,11 +133,12 @@ def inject_bar(html, root_prefix, year, crumb):
 
 
 def main():
-    if len(sys.argv) != 5:
+    if len(sys.argv) not in (5, 6):
         print(__doc__)
         return 1
 
     source, year, slug, crumb = sys.argv[1:5]
+    event = sys.argv[5] if len(sys.argv) == 6 else None
     root_prefix = "../../"  # pages/<year>/<slug>.html back to the repo root
     img_dir = os.path.join("assets", "img", slug)
     dest = os.path.join("pages", year, slug + ".html")
@@ -132,7 +151,7 @@ def main():
 
     html, count = slug_images(html, slug, root_prefix, img_dir)
     html = inject_noindex(html)
-    html = inject_bar(html, root_prefix, year, crumb)
+    html = inject_bar(html, root_prefix, year, crumb, event)
 
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as fh:
