@@ -52,6 +52,15 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
 .footer{text-align:center;font-style:italic;color:#6a5337;padding:20px 10px 0}
 @media(max-width:700px){.grid2,.grid3,.qa-grid,.password-grid{grid-template-columns:1fr}.game-head{grid-template-columns:50px 1fr auto}.icon{width:46px;height:46px;font-size:25px}.section{padding:12px}.hero-card{padding:14px 10px}}
 @media print{body{background:#fff}.jump,.top{display:none}.game-body{display:block!important}.panel{display:block!important}.section{box-shadow:none;break-inside:avoid}.tabs{display:none}}
+
+.play-link{margin:0 0 14px}
+.play-link a{display:inline-block;background:#a3212d;color:#fff;text-decoration:none;
+  font-weight:700;border-radius:10px;padding:13px 18px;min-height:46px;line-height:20px;
+  box-shadow:0 6px 16px rgba(163,33,45,.3)}
+.play-link a+a{margin-left:8px}
+.play-link a.secondary{background:transparent;color:#a3212d;border:1px solid #a3212d;box-shadow:none}
+.play-link a:hover,.play-link a:focus-visible{filter:brightness(1.1);outline:3px solid #d7af61}
+.play-link small{display:block;margin-top:7px;color:#6d6252;font-weight:400}
 </style>
 </head>
 <body>
@@ -137,6 +146,7 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
 <section class="section game" id="challenge">
   <div class="game-head" onclick="toggleGame(this)"><div class="icon">🕵️</div><div><h2>The Great Christmas Challenge</h2><p>20–45 min • 3–5+ players • Secret missions all day/evening</p></div><div class="chev">⌄</div></div>
   <div class="game-body">
+    <div class="play-link"><a href="christmas-challenge.html">&#9654; Open the agent dossiers</a><small>Each agent needs their own four-digit code.</small></div>
     <div class="tabs"><button class="active" onclick="showTab(event,'challenge','play')">How to Play</button><button onclick="showTab(event,'challenge','setup')">Setup</button><button onclick="showTab(event,'challenge','missions')">Mission Bank</button></div>
     <div class="panel active" data-panel="play"><div class="card"><h3>How to Play</h3><ol class="steps"><li>Each player secretly draws 3 mission cards.</li><li>Read your own missions quietly. Do not show anyone.</li><li>Try to complete your missions during the game window without getting caught.</li><li>If someone correctly calls out what mission you are attempting while you are doing it, that mission fails.</li><li>Keep completed missions face down until the reveal.</li><li>At the end, reveal completed missions and count points.</li></ol></div><div class="grid2"><div class="mini"><strong>Winning</strong><br>1 point per completed mission. Most points wins.<br><br>Optional: Hard missions = 2 points.</div><div class="mini red"><strong>Host Tip</strong><br>Mix easy, medium, and silly missions. The fun is the sneaking, not perfect strategy.</div></div></div>
     <div class="panel" data-panel="setup"><div class="card"><h3>Setup</h3><ul><li>Print or cut mission cards.</li><li>Give each player 3 cards.</li><li>Choose a game window: one evening, one dinner, or one full family day.</li><li>Keep a discard area for failed missions.</li></ul><h4>Optional Rules</h4><ul><li>No repeating the same mission in one round.</li><li>Players may trade 1 mission before the game begins.</li><li>Use bonus points for the funniest successful mission.</li><li>Play best of 2 rounds if you want a rematch.</li></ul></div></div>
@@ -152,6 +162,7 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
 <section class="section game" id="feud">
   <div class="game-head" onclick="toggleGame(this)"><div class="icon">🎤</div><div><h2>Christmas Family Feud</h2><p>30–45 min • Teams of 2–3 or individual • 10 ready-to-play rounds</p></div><div class="chev">⌄</div></div>
   <div class="game-body">
+    <div class="play-link"><a href="christmas-family-feud.html">&#9654; Play Family Feud</a><a href="christmas-feud-host-guide.html" class="secondary">Host answer key</a><small>Run the game on the TV and the answer key on a phone.</small></div>
     <div class="tabs"><button class="active" onclick="showTab(event,'feud','play')">How to Play</button><button onclick="showTab(event,'feud','rules')">Scoring & Rules</button><button onclick="showTab(event,'feud','questions')">Questions & Answers</button></div>
     <div class="panel active" data-panel="play"><div class="card"><h3>How to Play</h3><ol class="steps"><li>Read the question aloud.</li><li>Teams take turns giving one answer at a time.</li><li>If the answer is on the list, reveal its points.</li><li>If the answer is not on the list, the other team can steal with one answer.</li><li>Highest score at the end wins.</li></ol></div></div>
     <div class="panel" data-panel="rules"><div class="card"><h3>Scoring</h3><p>5 pts = 1st • 4 pts = 2nd • 3 pts = 3rd • 2 pts = 4th • 1 pt = 5th</p><h4>Steal Rules</h4><ul><li>If a team gives an answer not on the list, call “X” and let the other team steal.</li><li>They get one answer only.</li><li>If it is on the list, they earn the points.</li><li>If not, move to the next question.</li></ul><h4>Optional</h4><ul><li>Use a buzzer or festive object, like a jingle bell.</li><li>Set a 5–10 second answer limit.</li><li>Play best of 3 or all 10 rounds.</li></ul></div></div>
@@ -183,6 +194,7 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
 <section class="section game" id="password">
   <div class="game-head" onclick="toggleGame(this)"><div class="icon">🔐</div><div><h2>Christmas Password</h2><p>One word. Big clues. Holiday fun.</p></div><div class="chev">⌄</div></div>
   <div class="game-body">
+    <div class="play-link"><a href="christmas-password.html">&#9654; Play Christmas Password</a><small>120 passwords, scored five points down to one.</small></div>
     <div class="tabs"><button class="active" onclick="showTab(event,'password','play')">How to Play</button><button onclick="showTab(event,'password','rules')">Rules</button><button onclick="showTab(event,'password','cards')">Word Bank</button></div>
     <div class="panel active" data-panel="play"><div class="card"><h3>How to Play</h3><ol class="steps"><li>Divide into 2 teams or play individually.</li><li>One player from the clue-giving team draws a card.</li><li>Give one-word clues to help your team guess the word.</li><li>You cannot say the word, part of the word, spell it, rhyme it, or use gestures.</li><li>Keep going until the team guesses correctly or time runs out.</li></ol></div></div>
     <div class="panel" data-panel="rules"><div class="card"><h3>Rules</h3><ul><li>Use one word at a time.</li><li>No saying the word or any part of the word.</li><li>No rhyming.</li><li>No gestures, acting, or sounds.</li><li>Pass if needed, optional.</li><li>Each correct guess = 1 point, or play for time.</li><li>Set a 60-second timer per card.</li></ul><h4>Game Variations</h4><ul><li>Timed Round: 1 minute per card.</li><li>Power Round: no passing.</li><li>Lightning Round: 30 seconds.</li><li>Team Rotation: each player gives 2–3 clues.</li><li>Use more challenging words for older players.</li></ul></div></div>

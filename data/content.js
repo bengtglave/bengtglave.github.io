@@ -87,30 +87,6 @@ const SITE = {
               href: "pages/2026/christmas-games-hub.html"
             },
             {
-              title: "The Great Christmas Challenge",
-              emoji: "\u{1F575}\u{FE0F}",
-              blurb: "Christmas Eve's secret-mission game. Every agent gets four missions nobody else can see — find your codename and open your own dossier.",
-              href: "pages/2026/christmas-challenge.html"
-            },
-            {
-              title: "Christmas Family Feud",
-              emoji: "\u{1F399}\u{FE0F}",
-              blurb: "Four separate games, ten rounds each \u2014 forty rounds and two hundred answers. Run it on the TV; reveal with the number keys.",
-              href: "pages/2026/christmas-family-feud.html"
-            },
-            {
-              title: "Family Feud Host Guide",
-              emoji: "\u{1F511}",
-              blurb: "The answer key for whoever is hosting, built to run on a phone while the game is up on the TV. Spoilers, obviously.",
-              href: "pages/2026/christmas-feud-host-guide.html"
-            },
-            {
-              title: "Christmas Password",
-              emoji: "\u{1F92B}",
-              blurb: "One word, one guess. A hundred and twenty passwords across three difficulties, scored five points down to one.",
-              href: "pages/2026/christmas-password.html"
-            },
-            {
               title: "Christmas Pictionary",
               emoji: "\u{270F}\u{FE0F}",
               blurb: "Ninety drawing prompts from easy to fiendish, with a sixty-second timer and no prompt repeated.",
