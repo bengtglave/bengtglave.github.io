@@ -97,6 +97,7 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
     <button onclick="go('feud')">Family Feud</button>
     <button onclick="go('stocking')">Mystery Stocking</button>
     <button onclick="go('password')">Password</button>
+    <button onclick="go('pictionary')">Pictionary</button>
   </div>
 </header>
 
@@ -208,6 +209,21 @@ ol,ul{margin:8px 0;padding-left:22px} li{margin:6px 0;line-height:1.35}
       <div class="pw"><b>Cocoa</b><span>hot • marshmallow • chocolate</span></div><div class="pw"><b>Garland</b><span>decoration • greenery • drape</span></div><div class="pw"><b>Bell</b><span>jingle • ring • sound</span></div><div class="pw"><b>Star</b><span>top • shining • tree</span></div>
       <div class="pw"><b>Workshop</b><span>toys • elves • Santa</span></div><div class="pw"><b>Christmas Tree</b><span>decorations • presents • holiday</span></div>
     </div></div></div>
+  </div>
+</section>
+<section class="section game" id="pictionary">
+  <div class="game-head" onclick="toggleGame(this)"><div class="icon">✏️</div><div><h2>Christmas Pictionary</h2><p>Draw it. Guess it. Make merry!</p></div><div class="chev">⌄</div></div>
+  <div class="game-body">
+    <div class="play-link"><a href="christmas-pictionary.html">&#9654; Play Christmas Pictionary</a><small>90 prompts, a 60-second timer and no prompt repeated.</small></div>
+    <div class="tabs"><button class="active" onclick="showTab(event,'pictionary','play')">How to Play</button><button onclick="showTab(event,'pictionary','rules')">Rules</button><button onclick="showTab(event,'pictionary','prompts')">Prompts</button><button onclick="showTab(event,'pictionary','supplies')">Supplies</button></div>
+    <div class="panel active" data-panel="play"><div class="card"><h3>How to Play</h3><ol class="steps"><li>Split into two teams and pick the first artist.</li><li>The artist reveals the prompt on the phone, then hides the screen.</li><li>Start the 60-second timer and draw on paper or a whiteboard.</li><li>Only the artist's own team may guess.</li><li>A correct guess scores 1 point. Rotate artists and swap teams.</li><li>Five turns each; if the scores are level, play extra paired turns.</li></ol></div></div>
+    <div class="panel" data-panel="rules"><div class="card"><h3>Rules</h3><ul><li>No talking, humming or sound effects while drawing.</li><li>No gestures or pointing at things in the room.</li><li>No letters, words or numbers in the drawing.</li><li>Stick figures are absolutely fine. Artistic ability is not the point.</li><li>One prompt per turn, 60 seconds, 1 point for a correct guess.</li><li>Both teams get the same number of turns before anyone wins.</li></ul><h4>Difficulty</h4><ul><li><b>Easy</b> — single objects a child can draw.</li><li><b>Medium</b> — actions and scenes.</li><li><b>Hard</b> — whole silly situations. Best for the grown-ups.</li><li><b>Mixed</b> — draws from all three.</li></ul></div></div>
+    <div class="panel" data-panel="prompts"><div class="card"><h3>Prompt Samples</h3><p>Thirty of the ninety, in case you would rather play on paper. The game picks at random and never repeats one within a game.</p>
+      <h4>Easy</h4><div class="rounds"><div class="round">Santa Claus</div><div class="round">Snowman</div><div class="round">Christmas tree</div><div class="round">Candy cane</div><div class="round">Stocking</div><div class="round">Gingerbread man</div><div class="round">Reindeer</div><div class="round">Snowflake</div><div class="round">Sleigh</div><div class="round">Elf</div></div>
+      <h4>Medium</h4><div class="rounds"><div class="round">Building a snowman</div><div class="round">Wrapping presents</div><div class="round">Decorating the tree</div><div class="round">Caroling door to door</div><div class="round">Santa coming down the chimney</div><div class="round">Making a snow angel</div><div class="round">Kissing under mistletoe</div><div class="round">Untangling Christmas lights</div><div class="round">Gingerbread house</div><div class="round">Putting a star on the tree</div></div>
+      <h4>Challenging</h4><div class="rounds"><div class="round">Santa stuck in the chimney</div><div class="round">A cat climbing the Christmas tree</div><div class="round">A snowman melting by the fire</div><div class="round">An elf tangled in Christmas lights</div><div class="round">A reindeer learning to ice skate</div><div class="round">A runaway sleigh</div><div class="round">A gingerbread man running away</div><div class="round">A penguin delivering presents</div><div class="round">A snowman on a tropical beach</div><div class="round">A family in matching pajamas</div></div>
+    </div></div>
+    <div class="panel" data-panel="supplies"><div class="card"><h3>Supply List</h3><ul class="check"><li>A phone or tablet to show the prompts</li><li>Paper and a thick marker, or a small whiteboard</li><li>A flat surface everyone can see</li><li>Something to jot the score on</li></ul><p>No timer needed — the page counts down for you.</p></div></div>
   </div>
 </section>
 

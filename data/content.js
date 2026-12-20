@@ -83,14 +83,8 @@ const SITE = {
             {
               title: "Christmas Cheer Games Hub",
               emoji: "\u{1F3C5}",
-              blurb: "Six games with the rules, setup, supply lists and scoring all written down — Mini Olympics, Jingle Bell Challenge, the Great Christmas Challenge, Family Feud, Mystery Stocking and Password.",
+              blurb: "Start here. Seven games with the rules, setup, supply lists and scoring all written down — Mini Olympics, Jingle Bell Challenge, the Great Christmas Challenge, Family Feud, Mystery Stocking, Password and Pictionary — and the four playable ones open straight from inside.",
               href: "pages/2026/christmas-games-hub.html"
-            },
-            {
-              title: "Christmas Pictionary",
-              emoji: "\u{270F}\u{FE0F}",
-              blurb: "Ninety drawing prompts from easy to fiendish, with a sixty-second timer and no prompt repeated.",
-              href: "pages/2026/christmas-pictionary.html"
             }
           ]
         },
