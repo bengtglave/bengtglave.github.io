@@ -126,9 +126,20 @@ def inject_bar(html, root_prefix, year, crumb, event=None):
 
     bar = BAR_TEMPLATE.format(root=root_prefix, year=year, crumb=crumb,
                               event_crumb=event_crumb)
-    match = re.search(r"<body[^>]*>", html, re.IGNORECASE)
-    if match:
-        return html[: match.end()] + bar + html[match.end():]
+
+    # Plenty of these pages are written without <body> or even <head> -- both
+    # are optional in HTML5. Putting the bar before <!doctype html> would shove
+    # the doctype out of first place and drop the browser into quirks mode, so
+    # fall back through the tags that do mark where the body content starts.
+    for pattern in (r"<body[^>]*>", r"</head\s*>", r"</style\s*>", r"</title\s*>"):
+        match = re.search(pattern, html, re.IGNORECASE)
+        if match:
+            return html[: match.end()] + bar + html[match.end():]
+
+    # Nothing to anchor to: keep the doctype first and put the bar after it.
+    doctype = re.match(r"\s*<!doctype[^>]*>", html, re.IGNORECASE)
+    if doctype:
+        return html[: doctype.end()] + bar + html[doctype.end():]
     return bar + html
 
 

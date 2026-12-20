@@ -91,6 +91,30 @@ const SITE = {
               emoji: "\u{1F575}\u{FE0F}",
               blurb: "Christmas Eve's secret-mission game. Every agent gets four missions nobody else can see — find your codename and open your own dossier.",
               href: "pages/2026/christmas-challenge.html"
+            },
+            {
+              title: "Christmas Family Feud",
+              emoji: "\u{1F399}\u{FE0F}",
+              blurb: "Four separate games, ten rounds each \u2014 forty rounds and two hundred answers. Run it on the TV; reveal with the number keys.",
+              href: "pages/2026/christmas-family-feud.html"
+            },
+            {
+              title: "Family Feud Host Guide",
+              emoji: "\u{1F511}",
+              blurb: "The answer key for whoever is hosting, built to run on a phone while the game is up on the TV. Spoilers, obviously.",
+              href: "pages/2026/christmas-feud-host-guide.html"
+            },
+            {
+              title: "Christmas Password",
+              emoji: "\u{1F92B}",
+              blurb: "One word, one guess. A hundred and twenty passwords across three difficulties, scored five points down to one.",
+              href: "pages/2026/christmas-password.html"
+            },
+            {
+              title: "Christmas Pictionary",
+              emoji: "\u{270F}\u{FE0F}",
+              blurb: "Ninety drawing prompts from easy to fiendish, with a sixty-second timer and no prompt repeated.",
+              href: "pages/2026/christmas-pictionary.html"
             }
           ]
         },
@@ -99,13 +123,31 @@ const SITE = {
           when: "December 31, 2026",
           emoji: "\u{1FAA9}",
           accent: "#ff39d5",
-          blurb: "Neon, noise, and questionable dancing to carry us across midnight.",
+          blurb: "Neon, noise, questionable dancing and four games to carry us across midnight.",
           pages: [
             {
               title: "Dance Move Roulette",
               emoji: "\u{1F57A}",
               blurb: "Tap the button, get a move, everybody does it for twenty seconds. Eighteen moves and no wrong answers.",
               href: "pages/2026/dance-move-roulette.html"
+            },
+            {
+              title: "Emoji Decoder",
+              emoji: "\u{1F9E9}",
+              blurb: "A hundred and twenty emoji puzzles across six categories. Play together or in two teams; it remembers which ones you have already used.",
+              href: "pages/2026/emoji-decoder.html"
+            },
+            {
+              title: "Most Likely To\u2026",
+              emoji: "\u{1F449}",
+              blurb: "Forty questions, five categories, no scores and no wrong answers. Read it out, count to three, everybody points.",
+              href: "pages/2026/most-likely-to.html"
+            },
+            {
+              title: "10-Second Challenge",
+              emoji: "\u{26A1}",
+              blurb: "Name three things before the buzzer. A hundred and twenty challenges across eight categories, with a visible countdown that works on mute.",
+              href: "pages/2026/ten-second-challenge.html"
             }
           ]
         }
