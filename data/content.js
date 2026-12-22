@@ -120,6 +120,12 @@ const SITE = {
               href: "pages/2026/most-likely-to.html"
             },
             {
+              title: "Family Jeopardy",
+              emoji: "\u{1F4A1}",
+              blurb: "Six categories, thirty clues and a hidden Daily Double, pitched so a kid can beat a grown-up. Final Jeopardy with wagers settles it.",
+              href: "pages/2026/nye-jeopardy.html"
+            },
+            {
               title: "10-Second Challenge",
               emoji: "\u{26A1}",
               blurb: "Name three things before the buzzer. A hundred and twenty challenges across eight categories, with a visible countdown that works on mute.",

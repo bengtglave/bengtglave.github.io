@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Family Jeopardy | Glave NYE</title>
+<style>
+:root{color-scheme:dark;--bg:#100d22;--gold:#ffd77d;--muted:#cec7df;--accent:#bda1ff;--panel:#211a37;--tile:#1a1f6b;--tile2:#232a86;--good:#58d6a0;--bad:#ff7b8a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;
+  font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff9ed;
+  background:radial-gradient(ellipse at 15% 5%,#412062 0,transparent 45%),radial-gradient(ellipse at 95% 65%,#103657 0,transparent 48%),#100d22;
+  padding:0 0 env(safe-area-inset-bottom)}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 40px}
+header{text-align:center;padding:22px 16px 6px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--accent)}
+h1{margin:6px 0 2px;font:700 clamp(32px,8vw,46px)/1.15 Georgia,serif;color:var(--gold)}
+.sub{color:var(--muted);margin:0}
+h2{font:700 clamp(21px,5vw,26px)/1.25 Georgia,serif;margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid #3a2f5c;border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:10px 0 5px;font-size:14px}
+input[type=text],input[type=number]{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;
+  border:1px solid #4a3d70;background:#171230;color:#fff9ed;font-size:16px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-block;min-height:48px;padding:12px 18px;border-radius:11px;border:0;cursor:pointer;
+  font-size:16px;font-weight:700;background:var(--gold);color:#22160a;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.sm{min-height:42px;padding:9px 13px;font-size:14px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.col{display:flex;flex-direction:column;gap:6px}
+.cat{background:#2b1d55;border:1px solid #473a73;border-radius:9px;padding:9px 5px;text-align:center;
+  font:700 12px/1.22 Georgia,serif;color:var(--gold);min-height:58px;display:flex;align-items:center;justify-content:center}
+.tile{background:linear-gradient(#232a86,#1a1f6b);border:1px solid #3c45b5;border-radius:9px;color:var(--gold);
+  font:700 19px/1 Georgia,serif;min-height:56px;cursor:pointer;font-family:Georgia,serif}
+.tile:hover:not(:disabled){background:linear-gradient(#2d35a8,#232a86)}
+.tile:disabled{background:#191535;border-color:#2c2550;color:#43395f;cursor:default}
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.score{flex:1 1 128px;background:var(--panel);border:1px solid #3a2f5c;border-radius:12px;padding:10px;text-align:center}
+.score .nm{font-size:12px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.score .pts{font:700 23px/1.2 Georgia,serif;color:var(--gold);margin-top:2px}
+.score .pts.neg{color:var(--bad)}
+.clue-cat{color:var(--accent);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:13px}
+.clue-q{font:700 clamp(20px,5.2vw,30px)/1.32 Georgia,serif;margin:12px 0 18px}
+.clue-a{font:700 clamp(18px,4.6vw,26px)/1.3 Georgia,serif;color:var(--good);margin:10px 0 4px}
+.hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+.award{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.award .btn{flex:1 1 138px}
+.dd{display:inline-block;background:var(--gold);color:#22160a;font-weight:700;font-size:12px;
+  padding:4px 10px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
+.teamline{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.teamline input{flex:1}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.final-team{border-top:1px solid #3a2f5c;padding-top:11px;margin-top:11px}
+.done{color:var(--good);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px 30px}
+@media(max-width:620px){
+  .board{grid-template-columns:1fr;gap:10px}
+  .col{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .col .cat{grid-column:1/-1;min-height:0;padding:8px 6px;font-size:13px}
+  .tile{font-size:16px;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.site-hubbar{position:relative;z-index:2147483647;display:flex;align-items:center;gap:.6rem;
+  flex-wrap:wrap;padding:.55rem 1rem;background:#1d2a24;color:#f3e8d2;
+  font:600 .82rem/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:.02em;border-bottom:2px solid #c8a24a;box-sizing:border-box}
+.site-hubbar a{color:#f3e8d2;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.site-hubbar a:hover,.site-hubbar a:focus{border-bottom-color:#c8a24a;color:#fff}
+.site-hubbar .sep{color:#7e8b82}
+.site-hubbar .here{color:#c8a24a}
+</style>
+<div class="site-hubbar">
+  <a href="../../index.html">&#8592; Glave Family Happenings</a>
+  <span class="sep">/</span>
+  <a href="../../year.html?y=2026">2026</a>
+  <span class="sep">/</span>
+  <a href="../../event.html?y=2026&amp;e=glow-into-the-new-year">Glow Into the New Year</a>
+  <span class="sep">/</span>
+  <span class="here">Family Jeopardy</span>
+</div>
+
+<header>
+  <p class="kicker">Glave Family &bull; New Year's Eve</p>
+  <h1>Family Jeopardy</h1>
+  <p class="sub">Six categories. Thirty clues. One Daily Double hiding somewhere.</p>
+</header>
+
+<div class="wrap">
+  <p class="vis" id="say" role="status" aria-live="polite"></p>
+
+  <section id="setup">
+    <div class="panel">
+      <h2>Who's playing?</h2>
+      <p class="hint">Two to five teams. Play solo or pair a grown-up with a kid &mdash; that evens it out nicely.</p>
+      <div id="teamInputs"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost sm" id="addTeam" type="button">+ Add a team</button>
+        <button class="btn ghost sm" id="rmTeam" type="button">&minus; Remove</button>
+      </div>
+      <p class="row" style="margin-top:16px">
+        <button class="btn" id="start" type="button">Start the game</button>
+        <button class="btn ghost" id="resume" type="button" hidden>Resume saved game</button>
+      </p>
+    </div>
+    <div class="panel">
+      <h2>How to play</h2>
+      <ol style="margin:0;padding-left:20px;color:var(--muted)">
+        <li>Pick a category and a value. Read the clue out loud.</li>
+        <li>First to shout the answer gets it. Phrasing it as a question is optional &mdash; this is a living room, not a studio.</li>
+        <li>Reveal the answer, then tap the team that got it. Tap <em>Nobody</em> if it stumped everyone.</li>
+        <li>A wrong answer costs nothing here. We keep it friendly.</li>
+        <li>When the board is clear, Final Jeopardy decides it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="boardView" hidden>
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">The board</h2>
+      <span class="hint" id="left"></span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="scores" id="scores"></div>
+    <p class="row" style="margin-top:16px">
+      <button class="btn" id="toFinal" type="button">Go to Final Jeopardy</button>
+      <button class="btn ghost sm" id="reset" type="button">Start over</button>
+    </p>
+  </section>
+
+  <section id="clueView" hidden>
+    <div class="panel">
+      <p><span class="clue-cat" id="clueCat"></span> <span id="ddTag"></span></p>
+      <p class="hint" id="clueVal"></p>
+      <div id="wagerBox" hidden>
+        <label for="ddWager">Daily Double &mdash; how much does <span id="ddTeam"></span> wager?</label>
+        <input type="number" id="ddWager" min="0" step="50" value="200">
+        <p class="hint" id="ddMax"></p>
+        <p><button class="btn" id="ddGo" type="button">Lock it in</button></p>
+      </div>
+      <div id="qBox">
+        <p class="clue-q" id="clueQ"></p>
+        <p><button class="btn" id="revealBtn" type="button">Reveal the answer</button></p>
+        <div id="answerBox" hidden>
+          <p class="clue-a" id="clueA"></p>
+          <p class="hint">Who got it?</p>
+          <div class="award" id="award"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finalView" hidden>
+    <div class="panel">
+      <h2>Final Jeopardy</h2>
+      <p class="clue-cat" id="finalCat"></p>
+      <div id="wagerStage">
+        <p class="hint">Everyone writes a wager before the clue is read. You can bet up to your score, or 500 if you are in the hole.</p>
+        <div id="finalWagers"></div>
+        <p><button class="btn" id="finalGo" type="button">Reveal the clue</button></p>
+      </div>
+      <div id="finalStage" hidden>
+        <p class="clue-q" id="finalQ"></p>
+        <p><button class="btn" id="finalReveal" type="button">Reveal the answer</button></p>
+        <div id="finalAnswerBox" hidden>
+          <p class="clue-a" id="finalA"></p>
+          <p class="hint">Mark each team right or wrong.</p>
+          <div id="finalMarks"></div>
+          <p><button class="btn" id="finish" type="button">Final scores</button></p>
+        </div>
+      </div>
+    </div>
+    <div class="scores" id="finalScores"></div>
+    <div class="panel" id="winnerBox" hidden>
+      <h2 id="winner"></h2>
+      <p><button class="btn ghost" id="reset2" type="button">Play again</button></p>
+    </div>
+  </section>
+</div>
+
+<footer>Happy New Year &bull; Glow Into 2027</footer>
+
+<script>
+(function(){
+"use strict";
+var ROUND=[
+ {cat:"Holiday Movies",clues:[
+  {v:100,q:"In Frozen, what is the name of the talking snowman?",a:"Olaf"},
+  {v:200,q:"In Home Alone, which city do the McCallisters fly to, leaving Kevin behind?",a:"Paris"},
+  {v:300,q:"In How the Grinch Stole Christmas, what is the name of the Grinch's dog?",a:"Max"},
+  {v:400,q:"In Elf, Buddy names four main food groups: candy, candy canes, candy corns and what else?",a:"Syrup"},
+  {v:500,q:"In It's a Wonderful Life, what happens every time a bell rings?",a:"An angel gets its wings"}]},
+ {cat:"Animal Kingdom",clues:[
+  {v:100,q:"How many legs does a spider have?",a:"Eight"},
+  {v:200,q:"What is the largest animal on Earth?",a:"The blue whale"},
+  {v:300,q:"What do you call a group of lions?",a:"A pride"},
+  {v:400,q:"Which bird can fly backwards?",a:"The hummingbird"},
+  {v:500,q:"In a dive, which bird is the fastest animal on the planet?",a:"The peregrine falcon"}]},
+ {cat:"Around the World",clues:[
+  {v:100,q:"What is the capital of France?",a:"Paris"},
+  {v:200,q:"Which country is shaped like a boot?",a:"Italy"},
+  {v:300,q:"What is the capital of Spain?",a:"Madrid"},
+  {v:400,q:"Which ancient civilization built the pyramids at Chichen Itza?",a:"The Maya"},
+  {v:500,q:"Counting its overseas territories, which country has the most time zones?",a:"France"}]},
+ {cat:"Music &amp; Dance",clues:[
+  {v:100,q:"How many strings does a standard guitar have?",a:"Six"},
+  {v:200,q:"Which instrument has 88 keys?",a:"The piano"},
+  {v:300,q:"Which Hawaiian dance tells a story with hand movements?",a:"The hula"},
+  {v:400,q:"Which country is the birthplace of the tango?",a:"Argentina"},
+  {v:500,q:"In sheet music, what does forte tell you to do?",a:"Play loudly"}]},
+ {cat:"Something Delicious",clues:[
+  {v:100,q:"Which fruit is dried to make a raisin?",a:"A grape"},
+  {v:200,q:"What is guacamole mostly made from?",a:"Avocado"},
+  {v:300,q:"Which nut is used to make marzipan?",a:"The almond"},
+  {v:400,q:"Which spice is the most expensive in the world by weight?",a:"Saffron"},
+  {v:500,q:"Which pastry is used to make profiteroles and eclairs?",a:"Choux pastry"}]},
+ {cat:"New Year Traditions",clues:[
+  {v:100,q:"In which US city does a famous ball drop at midnight on New Year's Eve?",a:"New York City"},
+  {v:200,q:"Which song is traditionally sung at the stroke of midnight?",a:"Auld Lang Syne"},
+  {v:300,q:"In Spain, people eat twelve of what at midnight, one for each chime?",a:"Grapes"},
+  {v:400,q:"Which country's New Year festival, Nowruz, marks the first day of spring?",a:"Iran"},
+  {v:500,q:"Which city is usually among the first in the world to ring in the New Year?",a:"Auckland, New Zealand"}]}
+];
+var FINAL={cat:"Time",q:"It is the only month of the year that can pass without a single full moon.",a:"February"};
+var KEY="nye-jeopardy-2026";
+
+var S=null;
+function $(id){return document.getElementById(id);}
+function say(t){$("say").textContent=t;}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+
+/* ---------- setup ---------- */
+function teamRows(n){
+  var box=$("teamInputs"),cur=box.querySelectorAll("input").length,i;
+  for(i=cur;i<n;i++){
+    var d=document.createElement("div");d.className="teamline";
+    d.innerHTML='<label class="vis" for="t'+i+'">Team '+(i+1)+' name</label>'+
+      '<input type="text" id="t'+i+'" maxlength="22" placeholder="Team '+(i+1)+'">';
+    box.appendChild(d);
+  }
+  while(box.querySelectorAll(".teamline").length>n) box.removeChild(box.lastChild);
+  $("rmTeam").disabled=n<=2; $("addTeam").disabled=n>=5;
+}
+teamRows(2);
+$("addTeam").onclick=function(){teamRows($("teamInputs").querySelectorAll("input").length+1);};
+$("rmTeam").onclick=function(){teamRows($("teamInputs").querySelectorAll("input").length-1);};
+
+function freshState(names){
+  var total=0,r,c;
+  for(r=0;r<ROUND.length;r++) total+=ROUND[r].clues.length;
+  var pick=Math.floor(Math.random()*total),k=0,dd="";
+  for(r=0;r<ROUND.length;r++) for(c=0;c<ROUND[r].clues.length;c++){ if(k===pick) dd=r+"-"+c; k++; }
+  return {teams:names.map(function(n){return{name:n,score:0};}),used:[],dd:dd,final:null,over:false};
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY); if(!raw) return null;
+    var o=JSON.parse(raw);
+    if(!o||!Array.isArray(o.teams)||o.teams.length<2||!Array.isArray(o.used)) return null;
+    for(var i=0;i<o.teams.length;i++){
+      if(typeof o.teams[i].name!=="string"||typeof o.teams[i].score!=="number"||!isFinite(o.teams[i].score)) return null;
+    }
+    return o;
+  }catch(e){ return null; }
+}
+if(load()) $("resume").hidden=false;
+$("resume").onclick=function(){ S=load(); if(!S){say("That saved game could not be read.");return;} show("boardView"); draw(); };
+
+$("start").onclick=function(){
+  var names=[].map.call($("teamInputs").querySelectorAll("input"),function(inp,i){
+    return (inp.value||"").trim().slice(0,22)||("Team "+(i+1));
+  });
+  S=freshState(names); save(); show("boardView"); draw();
+  say("Game started with "+names.length+" teams.");
+};
+
+function show(id){
+  ["setup","boardView","clueView","finalView"].forEach(function(s){ $(s).hidden=(s!==id); });
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+/* ---------- board ---------- */
+function draw(){
+  var b=$("board"); b.innerHTML="";
+  ROUND.forEach(function(col,ci){
+    var wrap=document.createElement("div"); wrap.className="col";
+    var head=document.createElement("div"); head.className="cat"; head.innerHTML=col.cat;
+    wrap.appendChild(head);
+    col.clues.forEach(function(cl,row){
+      var key=ci+"-"+row;
+      var btn=document.createElement("button");
+      btn.className="tile"; btn.type="button"; btn.textContent=cl.v;
+      btn.setAttribute("aria-label",col.cat.replace("&amp;","and")+", "+cl.v+" points");
+      if(S.used.indexOf(key)>-1){ btn.disabled=true; btn.textContent=""; }
+      else btn.onclick=function(){ openClue(ci,row); };
+      wrap.appendChild(btn);
+    });
+    b.appendChild(wrap);
+  });
+  var total=0; ROUND.forEach(function(c){total+=c.clues.length;});
+  $("left").textContent=(total-S.used.length)+" of "+total+" left";
+  scores("scores");
+  $("toFinal").textContent=S.used.length<total?"Skip to Final Jeopardy":"Go to Final Jeopardy";
+}
+function scores(into){
+  var box=$(into); box.innerHTML="";
+  S.teams.forEach(function(t){
+    var d=document.createElement("div"); d.className="score";
+    d.innerHTML='<div class="nm">'+esc(t.name)+'</div><div class="pts'+(t.score<0?" neg":"")+'">'+t.score+'</div>';
+    box.appendChild(d);
+  });
+}
+
+/* ---------- a clue ---------- */
+var open_=null;
+function openClue(ci,row){
+  var col=ROUND[ci], cl=col.clues[row], key=ci+"-"+row;
+  open_={ci:ci,row:row,key:key,value:cl.v};
+  $("clueCat").innerHTML=col.cat;
+  $("clueVal").textContent="Worth "+cl.v;
+  $("clueQ").textContent=cl.q;
+  $("clueA").textContent=cl.a;
+  $("answerBox").hidden=true;
+  $("revealBtn").hidden=false;
+  var isDD=(S.dd===key);
+  $("ddTag").innerHTML=isDD?'<span class="dd">Daily Double</span>':"";
+  $("wagerBox").hidden=!isDD;
+  $("qBox").hidden=isDD;
+  if(isDD){
+    var top=S.teams.reduce(function(a,b){return b.score>a.score?b:a;},S.teams[0]);
+    var cap=Math.max(top.score,500);
+    $("ddTeam").textContent=top.name;
+    $("ddMax").textContent="Up to "+cap+". The leader plays it.";
+    $("ddWager").max=cap; $("ddWager").value=Math.min(200,cap);
+    open_.ddTeam=S.teams.indexOf(top); open_.cap=cap;
+    say("Daily Double!");
+  }
+  show("clueView");
+}
+$("ddGo").onclick=function(){
+  var w=parseInt($("ddWager").value,10);
+  if(!isFinite(w)||w<0) w=0;
+  if(w>open_.cap) w=open_.cap;
+  open_.value=w; $("clueVal").textContent="Wagered "+w;
+  $("wagerBox").hidden=true; $("qBox").hidden=false;
+};
+$("revealBtn").onclick=function(){
+  $("answerBox").hidden=false; this.hidden=true;
+  var box=$("award"); box.innerHTML="";
+  S.teams.forEach(function(t,i){
+    var b=document.createElement("button"); b.className="btn sm"; b.type="button";
+    b.textContent=t.name;
+    b.onclick=function(){ awardTo(i); };
+    box.appendChild(b);
+  });
+  var n=document.createElement("button"); n.className="btn ghost sm"; n.type="button";
+  n.textContent="Nobody"; n.onclick=function(){ awardTo(-1); };
+  box.appendChild(n);
+};
+function awardTo(i){
+  if(i>-1){ S.teams[i].score+=open_.value; say(S.teams[i].name+" scores "+open_.value+"."); }
+  else say("Nobody got it.");
+  if(S.used.indexOf(open_.key)<0) S.used.push(open_.key);
+  save();
+  var total=0; ROUND.forEach(function(c){total+=c.clues.length;});
+  if(S.used.length>=total){ startFinal(); } else { show("boardView"); draw(); }
+}
+
+/* ---------- final ---------- */
+$("toFinal").onclick=startFinal;
+function startFinal(){
+  $("finalCat").textContent="Category: "+FINAL.cat;
+  var box=$("finalWagers"); box.innerHTML="";
+  S.teams.forEach(function(t,i){
+    var cap=Math.max(t.score,500);
+    var d=document.createElement("div"); d.className="final-team";
+    d.innerHTML='<label for="w'+i+'">'+esc(t.name)+' &mdash; score '+t.score+', wager up to '+cap+'</label>'+
+      '<input type="number" id="w'+i+'" min="0" max="'+cap+'" step="50" value="0">';
+    box.appendChild(d);
+  });
+  $("wagerStage").hidden=false; $("finalStage").hidden=true;
+  $("finalAnswerBox").hidden=true; $("finalReveal").hidden=false; $("winnerBox").hidden=true;
+  scores("finalScores");
+  show("finalView");
+}
+$("finalGo").onclick=function(){
+  S.final=S.teams.map(function(t,i){
+    var cap=Math.max(t.score,500), w=parseInt($("w"+i).value,10);
+    if(!isFinite(w)||w<0) w=0; if(w>cap) w=cap;
+    return w;
+  });
+  save();
+  $("finalQ").textContent=FINAL.q; $("finalA").textContent=FINAL.a;
+  $("wagerStage").hidden=true; $("finalStage").hidden=false;
+};
+$("finalReveal").onclick=function(){
+  this.hidden=true; $("finalAnswerBox").hidden=false;
+  var box=$("finalMarks"); box.innerHTML="";
+  S.teams.forEach(function(t,i){
+    var d=document.createElement("div"); d.className="final-team";
+    d.innerHTML='<div class="row"><strong style="flex:1">'+esc(t.name)+'</strong>'+
+      '<span class="hint">wagered '+S.final[i]+'</span></div>';
+    var r=document.createElement("div"); r.className="row"; r.style.marginTop="7px";
+    var yes=document.createElement("button"); yes.className="btn sm"; yes.type="button"; yes.textContent="Right";
+    var no=document.createElement("button"); no.className="btn ghost sm"; no.type="button"; no.textContent="Wrong";
+    var mark=document.createElement("span"); mark.className="done";
+    yes.onclick=function(){ settle(i,1,mark,yes,no); };
+    no.onclick=function(){ settle(i,-1,mark,yes,no); };
+    r.appendChild(yes); r.appendChild(no); r.appendChild(mark);
+    d.appendChild(r); box.appendChild(d);
+  });
+};
+function settle(i,sign,mark,yes,no){
+  S.teams[i].score+=sign*S.final[i];
+  mark.textContent=(sign>0?"+":"\u2212")+S.final[i];
+  yes.disabled=true; no.disabled=true;
+  save(); scores("finalScores");
+}
+$("finish").onclick=function(){
+  S.over=true; save(); scores("finalScores");
+  var best=Math.max.apply(null,S.teams.map(function(t){return t.score;}));
+  var win=S.teams.filter(function(t){return t.score===best;}).map(function(t){return t.name;});
+  $("winner").textContent=win.length>1?("It's a tie: "+win.join(" and ")+"!"):(win[0]+" wins!");
+  $("winnerBox").hidden=false;
+  say($("winner").textContent);
+};
+
+function wipe(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  S=null; $("resume").hidden=true; show("setup");
+}
+$("reset").onclick=function(){ wipe(); };
+$("reset2").onclick=function(){ wipe(); };
+})();
+</script>
+</body>
+</html>
