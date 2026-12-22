@@ -81,6 +81,12 @@ const SITE = {
               href: "pages/2026/drink-menu.html"
             },
             {
+              title: "Holiday Happy Hour",
+              emoji: "\u{1F379}",
+              blurb: "The big bar: 115 drinks across twelve collections, searchable by spirit, with an alcohol-free filter and a roulette that picks for you.",
+              href: "pages/2026/holiday-happy-hour.html"
+            },
+            {
               title: "Christmas Cheer Games Hub",
               emoji: "\u{1F3C5}",
               blurb: "Start here. Seven games with the rules, setup, supply lists and scoring all written down — Mini Olympics, Jingle Bell Challenge, the Great Christmas Challenge, Family Feud, Mystery Stocking, Password and Pictionary — and the four playable ones open straight from inside.",
